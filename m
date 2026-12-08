@@ -1,84 +1,164 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725209;
-	b=vcxssy5Vrx4p5q7Umn4J4PZ2NPysX8qCO5jTeTK/zZ9bwrLhz3L1JvgFW29kBcCj1XQg
-	 8TGQ1+rhoPhch7WQXwtK3BEN5Xe5yu6ffn5yCcwj6rELxpdTZXcnUeGJcw865x3QTJLIz
-	 sE/KkxXn8jzHonkQEuSsJfF/uoaTlzjYuDSggv2druTkUxgproMN7AB0CPEeKCN7MgM3t
-	 V0IBc2O8MxFiM2oc0JM7UG1jxl0xXLl3gVld4+jzxw3/PMUU2ARr269JTIkn2Fa18XYG6
-	 6FxF9kbahatAKYgiyrlRr7AXIPClADXDbZee4e3EMwF95ZUtxHLxgngKBI5v5sCKl0g==
+	t=1796772343;
+	b=Uo6qIMDKYsZAyIegoyauajiyS5iwVtz+5BzLjSWjLK684lbIADesN0KllxkJQnfPNiNt
+	 7/UunBREFyyio1dAj+eHEN2irLs5Q1NRhe2WoDuasOH/OFEneGTHFYjCCpDQzGYbBU6g6
+	 LuQIzc3hfRmps6WtN1e0z86PLefqGpRE2Bc+88aF3/IluKBOtgy8d3g9vOMkQq83ponsV
+	 DgludYfSw6id57XSuHUGsS6YUBJ2WC596I+OSuGA2/NWucKh8TF4nZX227Y8RNl///KsN
+	 nB45RHofkj+dGikuFm2GZ69JJ455k++WZTXjABNbmK8QZUt3t02SyA4BVoB+6GuR3vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725209;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:Date:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:To:Cc;
-	bh=BL+jAtkTxojHg5Urh/Mtcf2JJVNyMRHb/XQnhD1Vcps=;
-	b=peXOIVYKdzE7k6rHx5kMI1ndktkvoPWQ4b3+J/+htwHX3tx3E0CceoDxV4ZMXTXTgl4o
-	 pdLMqN4Lx6ghjCc6RrjOvLIm7cGzgFRUdhKmId4X0Ge03TMl6na9s27nWTHZ8NBzIT8g8
-	 51/fm/II5lX3NkSRd2e3uQYX4ao9uP3gmkg6Bt+o/d1Z+ZByxPm6ELV4K6XH+pPMyINmO
-	 X2T+DyjqsHVjwS9N/WZ8QzXd5dMbCCz2fvRXbmz2aBaGgPNimB/XH32+2iVs/rHzid/DY
-	 gShAYutZYz39VKexpggUUc0WMmIhDrjKWnFxwcorGzR5fRR180dV/3B3L6EF3o5NU2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796772343;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Subject:From:To:Cc:Date:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=xav0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=;
+	b=bMuiE7gN1+25dz07aMSp5jVIggpwFqqePS4Y441SGKrlbtAo48OFAFf6PO/hV0LqKAJk
+	 ZGGG5vb+dCmOAxANu+t+t9mH6vRDzn9saoadofsQh7HGxteycsLoKdK779qqDLl/mc6Rv
+	 UeHexs7VdUOjO4wjURA5KUetBOy3LVk/+wVAFGIfVMGFfLSwXAudLKfQc8bEoJt/D004z
+	 lBqlcmhp9i4ndJ0u2pLOj1yLTlS9qdwbIQ3YjnlA/M5Lipyfr5FbEg6wve0GxerbX/ZCV
+	 wm0ZMijPf0/uKACmnGa0Px1T+48oNyi25m8uWVVKyaOyDvPJvvKDZIS2GXkluB56J0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=XX0e5+17;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="H/VXbT5R";
-	arc=none smtp.remote-ip=125.209.209.51
-Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
+	dmarc=pass header.from=themaw.net;
+	spf=pass smtp.mailfrom=themaw.net;
+	dkim=pass header.d=themaw.net header.i=@themaw.net header.a=rsa-sha256 header.s=fm3 header.b=X4Nrd92T;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GwWl6Cej;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F12606A31D
-	for <autofs@vger.kernel.org>; Tue,  8 Dec 2026 10:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1F12606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926A2606A32D
+	for <autofs@vger.kernel.org>; Tue,  8 Dec 2026 23:25:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926A2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=themaw.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=themaw.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=XX0e5+17;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=H/VXbT5R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796725200;
-	bh=OVMgDDWUf8IyocBade88oUxgo0eEdMXPco8OgVG9aFc=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=XX0e5+17u8yb9kyzC71rR7zUmRO1qEMkfFG/jbxvNLhuwXFLozaRz+4fp1zrKiXIQ
-	 IGwmEigsODrTtggIrc+ssvQd+RsEQO30jIXkTuVSYLFR9HNmqrMkCsr4ZiB03jNBHY
-	 0CbFVMC9m4oHhams6RYd2AZHruHozhpTUeNScDZoLre6j76ctr3D9OzZrIwHMhb7QX
-	 QO2AYBIURWOX8Pszo1Wl5pdvtej14ulsxit4bW8853DjGXgWKRJ8ciLcxCHQSY825W
-	 It+Y6dwfX3tZyd2uPtK+GAupxdHUddp8HjvQ634l+w4ru1s6XLVNyQX0MhkMHoORtA
-	 /mht439GM4nKQ==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost102.wmail.worksmobile.com with ESMTP id IzJmvgJjTgyi5gVsbWYDEg
-  for <autofs@vger.kernel.org>;
-  Tue, 08 Dec 2026 10:20:00 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796725200; bh=OVMgDDWUf8IyocBade88oUxgo0eEdMXPco8OgVG9aFc=;
-	h=From:Date:Subject:Message-ID:To:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=H/VXbT5R56/Ezf7tNPnKbGE7o+HrmQaIlr0j9R07gyIvsbb8RImM6FV8azsoc9+w7
-	 yISFoZQiu4sNaOJrh6PdD6/YhbOHV+9beWRnKcGQl9OXbrf2DXjP0x0BMV69Pk7GOv
-	 o+Qp7XedQnUioWP8nzSRdV8IPKI5T25FvMEJB3lijPCQvFk/SRGw3DgyZgplZ9PRWO
-	 eXQ5oCGhuyFttVWo0OrjAYI6yPHA104DRFD12G3MzgM7U26u4Ux3+QHD9oYADlfeH7
-	 WN6QzvYNGHaJYlMOmoD39WCBxrE3qEpC8Uc5pLdk9ZEjdi7LJg4k0GSpJY0iNmPGe6
-	 YU8SbXm/n+RBQ==
-X-Session-ID: iFetsAj-T4m5WIGAQYPrrg
-X-Works-Send-Opt: w/KXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAFYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: zwnlFoMlFqJZ+HmmKA2Z+6E=
-Received: from [172.21.0.2] ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id iFetsAj-T4m5WIGAQYPrrg
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Tue, 08 Dec 2026 10:20:00 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-Date: Tue, 08 Dec 2026 18:17:40 +0900
-Subject: Re: [PATCH] autofs: use a generation counter for expiry waiters
-Message-ID: <179672146095.665346.14858370948429504702@skku.edu>
-In-Reply-To: <5579fd16bb285fcc0a038c92614215e99c1e6a9a.camel@themaw.net>
-References: <179614474316.1073622.11322846050700317549@skku.edu>
- <32310399d247d46ba7e431989af5517135a602ef.camel@themaw.net>
- <5579fd16bb285fcc0a038c92614215e99c1e6a9a.camel@themaw.net>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=themaw.net header.i=@themaw.net header.a=rsa-sha256 header.s=fm3 header.b=X4Nrd92T;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GwWl6Cej
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.stl.internal (Postfix) with ESMTP id E73A91D002BB
+	for <autofs@vger.kernel.org>; Tue,  8 Dec 2026 18:25:41 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Tue, 08 Dec 2026 18:25:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=themaw.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm3; t=1796772341; x=1796858741; bh=xa
+	v0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=; b=X4Nrd92TW8ZwbMZFCN
+	FavYnd6KqFkchIWpXN86OwZRKWoki047b0PATf8pOPg5mHt0cnAq4Gr53ZeJVpNr
+	PQkyUTJPwOlfmWKrfsz8aMJvmeYbjjZgj0sRq6fCMI1J82auuk8B8mDobAbr5Uj2
+	s//TDVerg5ymmTFA6r4MQ6MCDnxbKA+MO3M+Frdspw6nPrXXHhdN5TEqTD8nBa6D
+	GtNgPk1ISh1QzPTwjq62QW4AgjVlzjXHYEZ0vF60P4iLqfPGppZneboFw3jEtIxR
+	bmSPhuOgSvb60Y7wZbYiDhRX9i8KZw/0hSkMTZz2bMKQNPfPWmmde9IGDMAHZnoV
+	0fjA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796772341; x=1796858741; bh=xav0hXWa2SGK9ctH9o+lvdPVyNc7
+	CJN8g14rCxHZEao=; b=GwWl6CejLKYgu5pH99dBkjEhxmSyGGamlBj9YdUzDRbh
+	ms9OWpu7M86tTnSt6/yTFFcPQDyFA0AEwcYAhZXwonTSouNNdu1ZjcrLvMGr+X+W
+	IP95dcDLv7aoJg6TLweDdyI0QLbmG48Ss5KGsv0OqnuR+53/ArvBtmVgGrPZJZRd
+	YC28TY0tQj80aSS/2ulUz4c9XijVaY1LKSa8r0SRF3Bt8X8ym7JAPcL9an/8R7Cu
+	zwuwUdwVUOYaILnqnY7OMs1klmakFYRYBAZn1MEaqe0sCD5e9TPHbjgvBumnXyLi
+	98DQVM7xLtR9A7vCV+z553zCIbPRAWK35eoMHnhc6Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=themaw.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796772341; d=themaw.net;
+	mf=PHJhdmVuQHRoZW1hdy5uZXQ+;
+	rt=PGF1dG9mc0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:nIa+JX6QcRRy80ho//Kxz7z8kD+ZftqZWKyBQkR9HQez9d/
+	0mnXzkC83OtFMzggS8l0xOlqf00/zVXwRdLJKjQNfZV7Qrc5S3ZuYdkw8HEp3IK/
+	WC9KvA3YZwr55L1ArusCtCsTfrtTg6LD/c4gwpD62ssbM/BmrQBS2QetCa1Sheko
+	shf+fn11HH+fAn6JXzeEF67ib2n8eqtPRkPHCSrt5XpelLnm91yxK3V2mv8n4NAF
+	RYW93HIzlmU2ScCDyNWOoWGiRVEcjJusGul+bXAYa55w1RhD9j9qCRW723dGvEY+
+	Tfaj1zH9g04Mps9s5nwbGymfnxN4HeZGeFkQ/BQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=autocrypt,cc,content-transfer-encoding,content-type,date,
+	feedback-id,from,message-id,mime-version,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:+YJ2pRQi0neYN77ibAcGV9Z5JHwGrExaJhsrqImnaoY=:xav0hXWa2SGK9ctH9o+lvdPVyNc7CJN8g14rCxHZEao=;
+X-ME-Sender: <xms:9ZEYa-3q7e7UYdErYy8NCLrt2XJgePd_IJ9ullHKe1n5C_FPazSzoA>
+    <xme:9ZEYaxN2a5-i_VyCvdbP4sSMUJEMss2Qg0Nx02CMJHSeQ16fV0i7jGc_HtEZS8l5H
+    JHc3iVbtxwyJ4nwMygaL7yzSMdj6TmV33sd5zff_3DKS9ZX>
+X-ME-Received: <xmr:9ZEYa-1hLS5evCZtX6q_VgjiTo8cCB1_tss4x19mE_2ZWqTL8wYN3_6qBDeStIcewEFjU55ySxze_YOBtgKItgvS2Mszk1pVGjZC7fWMsu-n5HFW2ma7yFs7Tw>
+X-ME-Proxy-Cause: dmFkZTF+FL76Qz7gUZ9Cfb7WIKphRS452k8hiO8+iqU8PVwUYqW4OQ3kCiL5A9noiFM+UD
+    vebrWYdIiq/OvE1clxWUa4wem5nNrTaXYL6a02cmEEGPKoBd7wWquQuJxmbzTkM2FxaLmo
+    9wB6p3Nky9wlh0/WFOFYt5QTlKzlwrRRaJJSKq1P0ON2K0Nb3BE/k/FK1Js1dS1Q4UyMOF
+    av6PKHX8BSeYGEY4j/yCmJ+QtsG3tgUHKIB70DNClyUDie9FcwMwqOUSprxidSedCf1PpY
+    HXYSToPk4RpaEPsOT0GZcTl5nU1ZXYixh1pGJ53b4nmfx+Veb6TXQmurWefiABQzJn+7ok
+    elVMHFVWhKXOwDGTfqhkTsvwPrcmpW0+2B59r2IET1PXBHwTEFVSlGXnvb2x5SVuG7ZLfi
+    ji7XzyRyayj97WjAKzdS2B/MI5Ponah7XcjBcDOXEfBxuKqWsGwpF+iQg1kYpHtNCay0LR
+    6KA5zBemSbQ7E4KFKF8ICGAAD9qJd4wIXhsAB3pZGAkS29y6vh+cu36MtuDg2NpPWkmvMx
+    HuIEIUpFniTzO/vVoB//uQqC+puNZ+ymWu6BSN19mqhY5t3klCn51lG9P7XTKfMOppYkwm
+    FXpSfFjbfb46rt0aN736kcrIYCwjIRTgzw8oC0LjAHiTpZmoVAJxzVn/uyuQ
+X-ME-Proxy: <xmx:9ZEYa4Fg-J7cVobJfw1QTc9sDXkCOHRTXeDY-eTu1iV1pGY9OJXINA>
+    <xmx:9ZEYa74KSxncfvi_CMckethTyvW4-1QEBuyxAJ1ahudojxYQrLI1-A>
+    <xmx:9ZEYa-tU4rR3kqr5diS_9q8NCKg6WN1KlShu4t9VEimZgXFiBH1Gcg>
+    <xmx:9ZEYa85_jhz-CaRLx2dC3cw9N2nfc9IMEupgziIGBRQIuY5_Ad19DA>
+    <xmx:9ZEYa8IcKlCfwCtAIf0fggVqw4GPi9gbQLuWFQjlq8-VBc0qbYxwZBjU>
+Feedback-ID: i31e841b0:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 18:25:40 -0500 (EST)
+Message-ID: <d2b1e90b7537a679222989add40e0c7190199b80.camel@themaw.net>
+Subject: [ANNOUNCE] autofs 5.2.1 release
+From: Ian Kent <raven@themaw.net>
+To: autofs@vger.kernel.org
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 07:25:36 +0800
+Autocrypt: addr=raven@themaw.net; prefer-encrypt=mutual;
+ keydata=mQINBE6c/ycBEADdYbAI5BKjE+yw+dOE+xucCEYiGyRhOI9JiZLUBh+PDz8cDnNxcCspH
+ 44oE7oTH0XPn9f7Zh0TkXWA8G6BZVCNifG7mM9K8Ecp3NheQYCk488ucSV/dz6DJ8BqX4psd4TIgp
+ cs2iDQlg5CmuXDhc5z1ztNubv8hElSlFX/4l/U18OfrdTbbcjF/fivBkzkVobtltiL+msNbDq5S0K
+ 2KOxRxuXGaDShvfbz6DnajoVLEkNgEnGpSLxQNlJXdQBTE509MA30Q2aGk6oqHBQvzxjVyOu+WLGP
+ Sj7hF8SdYOjizVKIARGJzDy8qT4v/TLdVqPa2d0rx7DFvBRzOqYQL13/ZviekuGbj3XvFibVt2ecS
+ 87WCJ/nlQxCa0KjGy0eb3i4XObtcU23fnd0ieZsQs4uDhZgzYB8LNudWXx9/Q0qsWfvZw7hEdPdPR
+ BmwRmt2O1fbfk5CQN1EtNgS372PbOjQHaIV6n+QQP2ELIa3X5ZRnyaXyzwaCt6ETUHTslEaR9nOG6
+ N3sIohIwlIywGK6WQmRBPyz5X1oF2Ld9E0crlaZYFPMRHhQtFxdycIBpTlc59g7uIXzwRx65HJcyB
+ flj72YoTzwchN6Wf2rKq9xmtkV2Eihwo8WH3XkL9cjVKjg8rKRmqIMSRCpqFBWJpT1FzecQ8EMV0f
+ k18Q5MLj441yQARAQABtBtJYW4gS2VudCA8cmF2ZW5AdGhlbWF3Lm5ldD6JAjsEEwECACUCGwMGCw
+ kIBwMCBhUIAgkKCwQWAgMBAh4BAheABQJOnjOcAhkBAAoJEOdnc4D1T9iphrYQALHK3J5rjzy4qPi
+ LJ0EE9eJkyV1rqtzct5Ah9pu6LSkqxgQCfN3NmKOoj+TpbXGagg28qTGjkFvJSlpNY7zAj+fA11UV
+ CxERgQBOJcPrbgaeYZuaE4ST+w/inOdatNZRnNWGugqvez80QGuxFRQl1ttMaky7VxgwNTXcFNjCl
+ W3ifdD75gHlrU0VZUULa1a0UVip0rNc7mFUKxhEUk+8NhowRZUk0nt1JUwezlyIYPysaN7ToVeYE4
+ W0VgpWczmAtHtkRGIAgwL7DCNNJ6a+H50FEsyixmyr/pMuNswWbr3+d2MiJ1IYreZLhkGfNq9nG/+
+ YK/0LQ2/OkIsz8bOrkYLTw8WwzfTz2RXV1N2NtsMKB/APMcuuodkSI5bzzgyu1cDrGLz43faFFmB9
+ xAmKjibRLk6ChbmrZhuCYL0nn+RkL036jMLw5F1xiu2ltEgK2/gNJhm29iBhvScUKOqUnbPwDSMZ2
+ NipMqj7Xy3hjw1CStEy3pCXp8/muaB8KRnf92VvjO79VEls29KuX6rz32bcBM4qxsVncOqyghSE69
+ H3q4SY7EbhdIfacUSEUV+m/pZK5gnJIl6n1Rh6u0MFXWttvu0j9JEl92Ayj8u8J/tYvFMpag3nTeC
+ 3I+arPSKpeWDX08oisrEp0Yw15r+6jbPjZNz7LvrYZ2fa3Am6KRn0tBtJYW4gS2VudCA8aWtlbnRA
+ cmVkaGF0LmNvbT6JAjgEEwECACIFAk6eM44CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJE
+ Odnc4D1T9ipMWwP/1FJJWjVYZekg0QOBixULBQ9Gx2TQewOp1DW/BViOMb7uYxrlsnvE7TDyqw5yQ
+ z6dfb8/b9dPn68qhDecW9bsu72e9i143Cd4shTlkZfORiZjX70196jr2LiI6L11uSoVhDGeikSdfR
+ tNWyEwAx2iLstwi7FccslNE4cWIIH2v0dxDYSpcfMaLmT9a7fxdoMLW58nwIz0GxQs/2OMykn/VIS
+ t25wrepmBiacWu6oqQrpIYh3jyvMQYTBtdalUDDJqf+WaUO3+sNFRRysLGcCvEnNuWC3CeTTqU74X
+ TUhf4cmAOyk+seA3MkPyzjVFufLipoYcCnjUavsMKBXQ8SCVdDxYxZwS8/FOhB8J2fN8w6gC5uK0Z
+ KAzTj2WhJdxGe+hjf7zdyOcxMl5idbOOFu5gIm0Y5Q4mXz4q5vfjRlhQKvcqBc2HBTlI6xKAP/nxC
+ AH4VzR5J9fhqxrWfcoREyUFHLMBuJGCRWxN7ZQoTYYPl6uTRVbQMfr/tEck2IWsqsqPZsV63zhGLW
+ VufBxg88RD+YHiGCduhcKica8UluTK4aYLt8YadkGKgy812X+zSubS6D7yZELNA+Ge1yesyJOZsbp
+ ojdFLAdwVkBa1xXkDhHBK0zUFE08obrnrEUeQDxAhIiN9pctG0nvqyBwTLGFoE5oRXJbtNXcHlEYc
+ Uxl8BimQGiBD9WGTURBACdm5r0nReZVq2zFckHVM2Jt+1i7LqAWhtDOsCzQXno2RZrVCDMoAtxXEM
+ xqfKf8CPBrWxWhs/9z8BqOKEIG/93mJST+w8XgGsVmDTBlNHxsSA1lfQQSGoRb/qOXQrdnr0SZo7s
+ UPRC6Xo5wQl1T3GAEY3PMjGi/LemAHGJBA4crwCguNMo/kaPUjMU060+jSYtpY+oMTsEAJtvUoypr
+ i3FY6dTgbdPj3dbCbfvkneDCTVOBAZKHUen1VzYvA6slmu1cY9j1VVZtmVbyZdCzCE+eN2qwj3BN4
+ BYbPshytlBCDIc4wHFrSBb+TR/798y1BNC56EcgyPrlDPZMq3Qqm6dNpmqd57bHy/EjW4ohLzjN8F
+ jCkdKKD3bA/9cOnH2eLxGXSCkEXN6PIv7F1kb2Jlq+AEktianPIMXAAbgAd/2BkAQQjmfJa16vO1q
+ 7vfb99YYP6a7X72u81F6CUqyLYbfr6OFibaYlFUFjfFNO+FcFLbeIi33LexDAatkvNWrjas+j4dW+
+ QUd3X6clWk++unXopqvuISJ7ymooLQbSWFuIEtlbnQgPGlrZW50QHJlZGhhdC5jb20+iF4EExECAB
+ 4FAkPp/6sCGyMGCwkIBwMCAxUCAwMWAgECHgECF4AACgkQeWZm7NS+6YnnKgCeIUAAws0mlq171TX
+ C4dnson+aVocAn045oaz0INt+kumeXNAWHDkyM8nitBtJYW4gS2VudCA8cmF2ZW5AdGhlbWF3Lm5l
+ dD6IXAQTEQIAHAQLBwMCAxUCAwMWAgECHgECF4AFAkO5FgICGQEACgkQeWZm7NS+6YlQKACguFPsv
+ 2lDpFCd/0x49XjgPp5KhfMAnimiDYk9Va36ZsYXVrM1hVy+wkPhtCBJYW4gS2VudCA8cmF2ZW5AaG
+ VyYS5rZXJuZWwub3JnPoheBBMRAgAeBQJDUcoVAhsjBgsJCAcDAgMVAgMDFgIBAh4BAheAAAoJEHl
+ mZuzUvumJNNkAni8tvmTwGuLB2QMBY9Hs/hxaeXGsAJ0Ts2f5bmhQ2aEdofUYeuqefzlNLw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45app1) 
 X-Mailing-List: autofs@vger.kernel.org
 List-Id: <autofs.vger.kernel.org>
 List-Post: <mailto:autofs@vger.kernel.org>
@@ -88,304 +168,39 @@ List-Unsubscribe: <mailto:autofs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:autofs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: Ian Kent <raven@themaw.net>
-Cc: Andrew Morton <akpm@linux-foundation.org>, autofs@vger.kernel.org
 
-On Tue, 2026-12-08 at 16:16 +0800, Ian Kent wrote:
-> I still don't understand the case that's being described but, after
-> re-reading the above paragraph, I will say that expires for a given
-> mount are synchronous as are mounts (because it makes it simpler and
-> it fits in well with expected operation behaviours). I really don't
-> know where these next and last expires are coming from as all waiters
-> for a given expire wait or progress together and should be synchronised
-> under a mutex.
+Hi all,
 
-The two expires are not concurrent.  They are two consecutive
-AUTOFS_IOC_EXPIRE_MULTI calls on the same dentry; the second starts
-after the first has returned.  What overlaps is the second expire and
-a path walker that is still finishing its wait for the first one.
+Unfortinately release 5.2.0 had a bug that slipped through testing so a
+new release (that includes the fix patch) is needed.
 
-> If you can describe the scenario clearly there maybe
-> races with path walkers (->d_manage()) prior to talking the lock or
-> after the lock is released which may be what I'm missing.
+No other problems have been reported so far with release 5.2.0 so this
+is the only change.
 
-Yes, it is a path walker after fs_lock is released.  On an indirect
-mount with a key "key" that has a filesystem mounted on it:
+There was also a mistake with the 5.2.0 release message not updating
+5.1.9 to 5.2.0 which is also corrected here.
 
-1. The daemon calls AUTOFS_IOC_EXPIRE_MULTI with AUTOFS_EXP_FORCED.
-   autofs_expire_indirect() picks "key", sets AUTOFS_INF_EXPIRING and
-   calls init_completion(&ino->expire_complete).
-   autofs_do_expire_multi() sends the expire packet and sleeps in
-   autofs_wait().
+autofs
+=3D=3D=3D=3D=3D=3D
 
-2. A process stats a path below "key".  autofs_d_manage() calls
-   autofs_expire_wait(), which sees AUTOFS_INF_EXPIRING under fs_lock,
-   drops fs_lock and sleeps in autofs_wait(sbi, path, NFY_NONE) on the
-   same wait queue entry.
+The package can be found at:
+https://www.kernel.org/pub/linux/daemons/autofs/v5/
 
-3. The daemon answers with AUTOFS_IOC_READY and leaves the mount in
-   place.  (The reproducer does not unmount; an expire whose umount
-   fails ends the same way on the kernel side.)  Both sleepers are
-   woken.
+It is autofs-5.2.1.tar.[gz|xz]
 
-4. The expirer runs first.  It clears the flags, calls
-   complete_all(&ino->expire_complete) and returns to the daemon.  The
-   path walker has been woken but has not run yet.
+No source rpm is there as it can be produced by using:
 
-5. The daemon calls AUTOFS_IOC_EXPIRE_MULTI again, as the comment above
-   autofs_expire_multi() asks ("Call repeatedly until it returns
-   -EAGAIN").  The expire is forced, so last_used does not hold it
-   back, and the walker holds no reference inside the mounted
-   filesystem, so the mount is not busy and "key" is picked again.
-   After synchronize_rcu(), autofs_expire_indirect() sets
-   AUTOFS_INF_EXPIRING and calls init_completion() again, which sets
-   done back to 0.  The second expire packet goes out.
+rpmbuild -ts autofs-5.2.1.tar.gz
 
-6. The path walker now runs.  autofs_wait() returns the status of the
-   first expire, and wait_for_completion() finds done == 0.  The walker
-   sleeps in TASK_UNINTERRUPTIBLE until the second expire completes,
-   although it never called autofs_wait() for that expire.
+and the binary rpm can be built by using:
 
-That is the hung task in the report: the reproducer holds the second
-token for seven seconds, and the walker stays in D state in
-wait_for_completion() for that time.
+rpmbuild -tb autofs-5.2.1.tar.gz
 
-If the walker instead reaches wait_for_completion() before step 4, the
-reset in step 5 hits it inside the completion.  complete_all() wakes
-it, it retakes x->wait.lock in do_wait_for_common(), and the second
-init_completion() runs init_swait_queue_head(), which re-initializes
-that raw spinlock while the walker holds it.  init_completion() runs
-under fs_lock only, which the walker does not hold there.  That is the
-"spinlock already unlocked" report from wait_for_completion().
+Note that some of the foreign language descriptions in the spec file
+cuase a problem which is easily fixed by removing them:
 
-The commit message described this second case wrongly: complete_all()
-unlinks the waiters, so the problem is the lock being re-initialized
-while it is held, not a waiter left on the list.  I will fix the
-description in v2.
+Here is the entry from the CHANGELOG for the additional fix:
 
-> You haven't provided a reproducer that I can look at to understand
-> the cause of the case your describing.
+- fix map type check when reading master map.
 
-It is below.  It needs root and at least two CPUs.  It mounts an
-indirect autofs on /tmp/autofs-race, mounts a tmpfs on "key" and plays
-the daemon itself.  A SCHED_FIFO thread on CPU 1 issues the two forced
-expires.  The path walker is a nice-19 child pinned to CPU 0, and a
-SCHED_FIFO busy loop on CPU 0 keeps it off the CPU from the first
-AUTOFS_IOC_READY until the second expire packet arrives (steps 3 to 5).
-The program then holds the second token for seven seconds with
-hung_task_timeout_secs set to 2.
-
-On mainline fe6ff8d5d675 the walker is in state D after the reset and
-the hung-task warning fires.  With the patch the walker returns as soon
-as the first expire completes, because it sees expire_seq change.
-
-Thanks,
-Kyuwon
-
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/auto_fs.h>
-#include <poll.h>
-#include <pthread.h>
-#include <sched.h>
-#include <signal.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/resource.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
-
-static int rootfd;
-static int packet_fd;
-static volatile int stop_blocker;
-
-static void die(const char *s)
-{
-	perror(s);
-	exit(1);
-}
-
-static void pin_cpu(int cpu)
-{
-	cpu_set_t set;
-	CPU_ZERO(&set);
-	CPU_SET(cpu, &set);
-	if (sched_setaffinity(0, sizeof(set), &set))
-		perror("sched_setaffinity");
-}
-
-static void set_sysctl(const char *path, const char *value)
-{
-	int fd = open(path, O_WRONLY);
-	if (fd < 0)
-		return;
-	(void)write(fd, value, strlen(value));
-	close(fd);
-}
-
-static void *expirer(void *unused)
-{
-	struct sched_param sp = { .sched_priority = 80 };
-	int how = AUTOFS_EXP_FORCED;
-	int i;
-
-	pin_cpu(1);
-	if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp))
-		perror("pthread_setschedparam");
-
-	/* The second call must reset expire_complete before the low priority
-	 * path walker gets to consume the first call's complete_all(). */
-	for (i = 0; i < 2; i++) {
-		int ret = ioctl(rootfd, AUTOFS_IOC_EXPIRE_MULTI, &how);
-		fprintf(stderr, "expire[%d] returned %d errno=%d\n", i, ret, errno);
-	}
-	return NULL;
-}
-
-static void *cpu_blocker(void *unused)
-{
-	struct sched_param sp = { .sched_priority = 70 };
-	pin_cpu(0);
-	if (pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp))
-		perror("blocker pthread_setschedparam");
-	while (!__atomic_load_n(&stop_blocker, __ATOMIC_RELAXED))
-		asm volatile("pause" ::: "memory");
-	return NULL;
-}
-
-static int read_packet(struct autofs_v5_packet *pkt, int timeout_ms)
-{
-	struct pollfd pfd = { .fd = packet_fd, .events = POLLIN };
-	char *p = (char *)pkt;
-	size_t left = sizeof(*pkt);
-
-	if (poll(&pfd, 1, timeout_ms) <= 0)
-		return -1;
-	while (left) {
-		ssize_t n = read(packet_fd, p, left);
-		if (n <= 0)
-			return -1;
-		p += n;
-		left -= n;
-	}
-	fprintf(stderr, "packet type=%d token=%u name='%.*s'\n",
-		pkt->hdr.type, pkt->wait_queue_token, pkt->len, pkt->name);
-	return 0;
-}
-
-static char proc_state(pid_t pid)
-{
-	char path[64], buf[512], *r;
-	int fd;
-	ssize_t n;
-	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
-	fd = open(path, O_RDONLY);
-	if (fd < 0)
-		return '?';
-	n = read(fd, buf, sizeof(buf) - 1);
-	close(fd);
-	if (n <= 0)
-		return '?';
-	buf[n] = 0;
-	r = strrchr(buf, ')');
-	return r && r[1] == ' ' ? r[2] : '?';
-}
-
-int main(void)
-{
-	int p[2], mfd, status;
-	char opts[160];
-	pthread_t th, blocker;
-	struct autofs_v5_packet first, second;
-	pid_t lookup;
-	struct stat st;
-
-	setvbuf(stderr, NULL, _IONBF, 0);
-	(void)setpgid(0, 0);
-	if (mkdir("/tmp/autofs-race", 0700) && errno != EEXIST)
-		die("mkdir mountpoint");
-	if (pipe2(p, O_CLOEXEC))
-		die("pipe2");
-	snprintf(opts, sizeof(opts),
-		"fd=%d,pgrp=%d,minproto=5,maxproto=5,indirect", p[1], getpgrp());
-	if (mount("autofs", "/tmp/autofs-race", "autofs", 0, opts))
-		die("mount autofs");
-	close(p[1]);
-	packet_fd = p[0];
-	rootfd = open("/tmp/autofs-race", O_RDONLY | O_DIRECTORY);
-	if (rootfd < 0)
-		die("open autofs root");
-	if (mkdirat(rootfd, "key", 0700) && errno != EEXIST)
-		die("mkdir key");
-	if (mount("tmpfs", "/tmp/autofs-race/key", "tmpfs", 0, "size=4m"))
-		die("mount tmpfs");
-	mfd = open("/tmp/autofs-race/key/present", O_CREAT | O_RDWR, 0600);
-	if (mfd >= 0)
-		close(mfd);
-
-	if (pthread_create(&th, NULL, expirer, NULL))
-		die("pthread_create");
-	if (read_packet(&first, 10000))
-		die("first expiry packet");
-	if (first.hdr.type != autofs_ptype_expire_indirect)
-		die("unexpected first packet");
-
-	lookup = fork();
-	if (lookup < 0)
-		die("fork lookup");
-	if (lookup == 0) {
-		(void)setpgid(0, 0); /* not the autofs daemon's process group */
-		pin_cpu(0);
-		(void)setpriority(PRIO_PROCESS, 0, 19);
-		fprintf(stderr, "lookup entering stat\n");
-		_exit(stat("/tmp/autofs-race/key/present", &st) ? 2 : 0);
-	}
-
-	/* Allow the lookup to join the first expiry wait queue.  It sleeps
-	 * interruptibly there; after READY it will become uninterruptible only
-	 * if it misses expire_complete's first generation. */
-	usleep(700000);
-	fprintf(stderr, "lookup state before READY: %c\n", proc_state(lookup));
-	/* The path walker has joined generation 1.  Keep it off CPU 0 across
-	 * expiry 2's synchronize_rcu(); userspace execution itself is an RCU
-	 * quiescent state, so this does not prevent the grace period. */
-	if (pthread_create(&blocker, NULL, cpu_blocker, NULL))
-		die("pthread_create blocker");
-	usleep(100000);
-	pin_cpu(1);
-	if (ioctl(rootfd, AUTOFS_IOC_READY, first.wait_queue_token))
-		die("ready first");
-
-	if (read_packet(&second, 10000))
-		die("second expiry packet");
-	__atomic_store_n(&stop_blocker, 1, __ATOMIC_RELAXED);
-	(void)pthread_join(blocker, NULL);
-	fprintf(stderr, "lookup state after generation reset: %c\n", proc_state(lookup));
-
-	set_sysctl("/proc/sys/kernel/hung_task_timeout_secs", "2\n");
-	set_sysctl("/proc/sys/kernel/hung_task_check_interval_secs", "1\n");
-	/* A genuine miss leaves the lookup in D state in
-	 * wait_for_completion() until this second token is released. */
-	sleep(7);
-	fprintf(stderr, "lookup state after 7s: %c\n", proc_state(lookup));
-
-	if (ioctl(rootfd, AUTOFS_IOC_READY, second.wait_queue_token))
-		perror("ready second");
-	(void)pthread_join(th, NULL);
-	if (waitpid(lookup, &status, 0) < 0)
-		die("waitpid");
-	fprintf(stderr, "lookup exit status=%d\n", status);
-
-	(void)umount2("/tmp/autofs-race/key", MNT_DETACH);
-	(void)ioctl(rootfd, AUTOFS_IOC_CATATONIC, 0);
-	close(rootfd);
-	(void)umount2("/tmp/autofs-race", MNT_DETACH);
-	return 0;
-}
+Ian
