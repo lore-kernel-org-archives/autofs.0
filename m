@@ -1,95 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796989812;
-	b=ehxfworLqJgEnk4Qp2U6FVUONrzj0P6e9a4N22VNGIIo0yBi0hbSlNwAUXJsMrfsk0Er
-	 TSTFUruNRc0vMhGmCQa5qpJMkRc2U6hfOmaezMgzwNGT/a7WNMlg5ZWnErOtydB1Bk/J/
-	 mXLkqxFVgKBaPYaGrLQiXIS+8draSoRESBzXh/sO+iIlLJ/Q2wpGUJXYKbjl+yAsuC96M
-	 1RPWGJKK0em+LaB2tdUlZXreTSgi8Q/Oz/VQ6zL1A+5VWq0p2XyjLGBSqz+9wfTfLYrjM
-	 1v4sJ1twrl6fUI5ZTY7B62LPyc/SUC/ltaQ1RtEGe2BBdVRMWZGQevehiEJsxobe07A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989812;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=zgN1QjdFnkS80vyNgzkXCriB4DJJ7WOoXREWbPJRXZw=;
-	b=vIcOAEb14En3D+pJxm5z0egEvYpIPMdZjUcAXJnPSAnHyA582opK3cJDo7cdxWd+b53C
-	 3lVeaiM0imHfFzZXSJO8qhXGg8E5CK8TXyl6K+M+Gzoec05SgYXG21JLBWF/7r4Xdm44Y
-	 ceY0p/jAAtvKtiENB7q04vNTnavHbfgXEbc7TjV7f1hkABOd0wolnVXwuZeLi12N7Y0Qz
-	 aIqpHKO28FpKWvq9dPNliJwfnZbXb5dHJo1B38jUrhHSsn2J82UEtu8Cv/9xKDYcT6LWC
-	 hkCBGqdzCAk3ej8ueN1/2wbeLgpXly9JVjaJ1vnUUrOyHYYzurLDL2LC3f6KCP0TdQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwcy4wH9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.158
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797926235;
+	b=r6UjNzLa2LEqyOGhdVGTYxS8kNX51GQBzJ+q8DWv8TQwSoORPPWnnBVfn6Y+EM7PzeOV
+	 2bcHm2h9lUjzz4acg5KXaQUeBe7F8ONTK4puCU2jNtiBKvDzOhGy/Vmzq7anKSihS2+Eq
+	 gliC9y4KLJtjIXU2eViTOHOEwH1Kyd2bPnK6yQ2AzaWjSI67FyJH3LZvxztk2xjJFUNoZ
+	 TdCk/WRxll7Ls69fNEFOYxiYooZentFiCl2khMVikaszBAsmO2khyQ+kyjO+fihQdMuXs
+	 47RCufRJQboZHNKZ/qt5me97NT0Avor1WuwzvpDZ3xCdxCTvY9MuqJ9dhz5avt1j5mw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797926235;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=;
+	b=j3YN/F7BLycrewaI2sEtNnsBHuJBSMncyDjcuaauRZc7DmC0GCTY4hRqKn79dRh/WZVD
+	 fNozD4hfZuWsWwu1Bz0THWZgObQDlUjF6Mup2qDHvBqVOYTrKSFAUyNOo6HxcY6dVN4S9
+	 0Zd5wBilx5As8jTQVZj4X4KbPQfe1Rnl85etzqPkXfR45xLSS9iLoPcQKuSCj9V4Wi33B
+	 MROaMasemV9FFomlXcmXD5NPGaX5N9RmAGkxETThjqJ8068pJy5Bddeqegvf3HgY65I+3
+	 Y02nXju4qr0zUvfzVqUuPs2C59UHS7ACrdlOrDNXLR2NlbXciuB263W1jElt13tcgVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=JohnEricson.me;
+	spf=pass smtp.mailfrom=JohnEricson.me;
+	dkim=pass header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b="Z8RsIu/M";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6;
+	arc=none smtp.remote-ip=202.12.124.158
+Received: from fhigh-b7-smtp.messagingengine.com (fhigh-b7-smtp.messagingengine.com [202.12.124.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC847606A31A
-	for <autofs@vger.kernel.org>; Fri, 11 Dec 2026 11:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC847606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49093606A333
+	for <autofs@vger.kernel.org>; Tue, 22 Dec 2026 07:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49093606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=JohnEricson.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=JohnEricson.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwcy4wH9
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1129072a12.2
-        for <autofs@vger.kernel.org>; Fri, 11 Dec 2026 03:50:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796989810; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l6udQraoMJmY5e1lUmcSmyZ0PF0/PYu/QOmyw9yzUvXKoilp8t7w8YJQeePiZJWIWR
-         +bUCR4RgXXVO1OpS8OHBXzZnOZJo2c4+df2waQAO/BW5CqfnM1TSnshcK42nBtIzOXAH
-         q/veKoVhLYlj8XFQZx9paxSg44sKQuXBLk1ojqoOJEYPKSKYNbNKlVT5pmm+Wyo9B8fz
-         Fp1hf4grJ26xPa0zOQOUiDUkrcgikttn7Txvz064zD4wwFr14Fb5u4OfTESKVPl/wJWb
-         ooYJevarFPm1qFz4I21kyq88VxJeihFHZ4beOURKroUh29UVNnELuXVG7GswgLCQr8RZ
-         nmEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=zgN1QjdFnkS80vyNgzkXCriB4DJJ7WOoXREWbPJRXZw=;
-        fh=dx5pYVDpajw2TzvSo0Im1gSBEZluboDUEaA1VcdfIcA=;
-        b=Y3Zw1rsKzp1DetelVhk0pmKyXurZ5Zgrjq1VJKKXL47HiZrxjutJ2IDwgSACLgno0+
-         07cu1k5wfemS4tQx3YFX4pEu7Mx/wTwAJWf1/6Khb1n6NYW3RKVdGCQSI7pLGl3DtfOs
-         k2oQondtWWF5/QvE7J2mdJ9e1C9pa5tAQTcaG+fW+mnZedbBLwFuySRdujmnKJxIN4RB
-         7x/pLGJAEEtK00GRtOo+TYOcsdJ9m2fPvWaSVTDvdhIFZFANH1hStOHLOY5DhsyKh7VM
-         sDuTqX+hEI0h+/Zhsj6wyL7KoinBS0G/t7VaCVvIGFcL0Cqf5+epq29DgV0SefjEXe6r
-         p0Tw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796989810; x=1797594610; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=zgN1QjdFnkS80vyNgzkXCriB4DJJ7WOoXREWbPJRXZw=;
-        b=wwcy4wH9Pi/SKptvChcocOy0EAxVJMLTEJvVPylzcXxtw3pU1ugnqf4PlAb7F/U6wM
-         EQZlNGRWblr4fPPWdJ/w97/r6D1WAH4X2+SK6z67HX+CF1CoNAdh5kjPaMuAo4bJcJhQ
-         lA22IERlmpA8IEp9TEgs9Ud5KybwozhTBtsB8wArtJiMeVygYpTP6d8iupFo5ajnQ/5l
-         FFi5DlG24hJSM6cK0RDlM5tiUEk+4EHinP/s77A7x6baUuhCvOgakHjKcYnLrHDpfUTP
-         OG1ewwDQyfLBJhcsGR3F/IkrPpKPKRdE7PSkBxIXZBmh0mrD94H1DRHTr4H9LxxPN/Dk
-         9wbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989810; x=1797594610;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zgN1QjdFnkS80vyNgzkXCriB4DJJ7WOoXREWbPJRXZw=;
-        b=KW6dpBUxzI3Zm6HSupr1093kPKPb1lxH+ihZ22AUjFwd2mTSB7F8ynY2YI+kfomyWP
-         cE51NYU9P58a4zgWADiPc8Zkljd8jOAtfLCyD1nEcn4KlOJSWccqgtkCgrkScHjTtZug
-         12KLTAgE0cRbuwnQviy3YMmgy6pNZ6lJeBRN8LnyftL0K81ZHIOc2lD21JyRayXR2OIB
-         go16orDeynqic+aU6m7oUrc839T5O1NtVhMrMjD/URZLSWpUF5NUM7Aq/G6RVyq2YWT2
-         L4UTjS8PIDFb9IFxjJ4hADOcv79p279wkSpaICFUv8TP8cpkt2LYUfBHXRhex0lf8Fbj
-         hEFg==
-X-Gm-Message-State: AB4q+uHgSXBiOQ3mzNfGQdRsmfwdZA6MaR56YmP8JA3xvOsw0zazwVb5
-	+YJEAGaP/OWyEwHRX4FyXA+kd1QNUhkTTfoFq46OOI/ibBqn0VoReamewyj6hvUWd/EdQr0DXox
-	yjflY3NkPKBuUo8ZMgH+NtHftDYoJGThr1LbmSnllFw==
-X-Gm-Gg: AZFdTZdeE5HExsM+MGCh5HMHE16+pPZRpUTUNAE5w1/WsWHsVAnpu/NPSwuG9d+VfZM
-	kTdyo/4Mxjwo0TVfa5DPPVD4Pj6/Z2wHOUHVv0eToH4oRFHoHpI74c8xk432QMOZVqMvyci9xFC
-	bKOnAjG3pDB+zUyPHV5996R0bY7tNi4ta5wJaONu9RVMLbjSy1UMerhmaULgMwQxLh/ACwDhZHl
-	GiVV1w/TfeBhLlvsx1O0ZSQHWiaRWA4N4KFXvdA98VcdFH3XV7aPVzBWjZVrV41qq9jRwFg2LCz
-	NkYf7bF5g3isBPvlJ8ApRuWaF7NRSlTsd13TpFON0t8nfrFHeFkUTdJjQupsP/RRWCsqaKCCCVG
-	8ys/EzHPrNlg2gKGsslS9
-X-Received: by 2002:a05:6402:1e91:b0:6b7:a357:3761 with SMTP id
- 4fb4d7f45d1cf-6c16c6c57cbmr1704983a12.31.1796989810080; Fri, 11 Dec 2026
- 03:50:10 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=johnericson.me header.i=@johnericson.me header.a=rsa-sha256 header.s=fm3 header.b=Z8RsIu/M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Enyzi2t6
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id AFC477A0157
+	for <autofs@vger.kernel.org>; Tue, 22 Dec 2026 02:57:14 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 02:57:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=johnericson.me;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:message-id:mime-version
+	:reply-to:subject:subject:to:to; s=fm3; t=1797926230; x=
+	1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4fp2lNk1kKQPW6vfk=; b=Z
+	8RsIu/MguyCokXvcROiLxhpXEjiMjo79mxUl+M1eEgFlW0cf9TKbyjV2S47G7Wz1
+	Q/K/K9RclIMVK9X6cB2C5zjCseXyp8SoPymGqdXLA5t/29ErRY53pQXRl+1Ixunk
+	5GBxu8Kk8pG/w3ZUKjtaXnTtOYv3TxLt+1u3wza/iAxZOaBAufIGx1Fkl/2YkqXt
+	GDT4+Ey0DaQER6dtRq2GSogVvF3b5txorsOdBCuWSsgkyzuZR5302vfkKBSRwa6b
+	46E4QLOdwHmeEod36vEpHaIojrghIKBJm7lwM+QZv1TqMPoFkD5J0spns9XLrJ0j
+	U2byh3cEUY/WqJKO1Ln0g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797926230; x=1798012630; bh=6XJ0oBmcQeBEfJuqRrBTDE+Jxi4f
+	p2lNk1kKQPW6vfk=; b=Enyzi2t6ZgfR7bEfHSn55luj8etYCG5k/CSfDc1gI6NR
+	bXRp6QLjXLnlKjQL7XQu1nwzGegv7t7yw97HPdPc0+ZJXATo4YIN6WC5cq1rj9Fs
+	LEq62bDyB0Ue7mxwqeJwltY+I61bAl83lB0m7uvkLkj1nGUnrVluERZVSnqJxQmz
+	ZInvlPihKJ/SWQvJv/Ue13dbaFliOrlo6wnVdxEC7hhIkE93IqVsI9W08jyPuInJ
+	2Ecf3rVz3G0KOI0K4hM0Wz01XAa/1aBySAtGoHZtLcCZNzEb/QzbnryNyvj4BoJ1
+	34BnHL635rE2sFqlnXz3gI3hNgM/CAmldSa0AnjU7Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=johnericson.me a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797926230; d=johnericson.me;
+	mf=PG1haWxASm9obkVyaWNzb24ubWU+;
+	rt=PGF1dG9mc0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:DOrIH0VqQMT+JZVvPgdd77F51UrT2qpSypLgIIGAXxdeZ8e
+	aH1/IqnIxkxF2u5Y3/BTvJqS9rPdQgiTTb1dm6Ju19ql5RmDI/7FoiiNUvl0hzep
+	un6hkwWzE0Cfx5BWPd/3bdIKKRITeK842gNyI3wWg0BLlh/wyIopD2e5OgGwO82s
+	He/+Y0CVUciz1NbilWMEwbflKv87GxhbM3qhymDhBJDs/Pwtu1oFE9IZaLJBj1Gy
+	X7d3b8IRBYuenn+Hhw0bmbC4zIbr7TEXpYq8ysr70GtFWz/6Fdo9ZNTp35HEnHke
+	GxGzA551vfC+s9gSGULtbwoy2V+WWd/xRVi3LIA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:z+reiCj3hcDqP2T4jbxVKDleYsCpdLXyYy59xXr5rsA=:4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+X-ME-Sender: <xms:VS0qazS6NfjA7qPHcYhDjXrNYiKCqCNzLxU5m0mwjZsbB5INFthtQQ>
+    <xme:VS0qa7llO1jeZg-ZOB4nAKvSCufVddjPaZHRmjfTbrXwHu3zc5RgKoRwlFu3S_fFC
+    p9O6LeR5uCw10eIl5uVTMyGcX6les4J-OIiK7PN_wG2M-E47pIpGKb2>
+X-ME-Received: <xmr:VS0qaxwcyAAQoIdNmPGBhvH4TVs0r5oyCpiLgeJRgqHNMyi73Sq6rtR1FJzH>
+X-ME-Proxy-Cause: dmFkZTGHRpqnx6HijZ6DswqfX+jaVAvrhlR/Op49GetiNTItU9jt6+M2OZowgBhohYV4Wf
+    wScf3MGQA7BHL/DJPGr23QMJF+VfyQF5Yjg3TpaAnZFCqXYceNpbVVeEQ73/7weu79yY2C
+    VK1Pdsw8NhGIh57oHzz2X4wivy0GPH1d3vN0cOeDEzIzmo05cTeRFj7EpQUqeZiBrI0ghK
+    dWML9HT90uxUvaAwS5zwYdXAktnULmivF4fRaiHll9M/EEzrfaugnohLHkNhIP89USfyfF
+    0vpsi5kcXfF6A1/WLxEmqiY7ioOnNSrzcYquRwrFIXQeaN3jdoutQEAnaHytsZ6wuH32ac
+    yVLwYGY9JPMdHVmjc3aFYIvm+k2YcvXORqRxrKiS1mCkXYUJNYE4VLgHE6p4H9CMA1btRq
+    BxM2Yxl6jPDehcAUtsDKIRyjT44/ZJcgiGeJFx8niRgiBT1zaAcVQcRJ1IbGMRL6o2npiF
+    zUyRnhNOLhSkkt/k+W9m6NC4gfoNk/Vn40iUdTao+MrtX/UclKRd2Ex8TMRJPmLVSfx+EW
+    INe5yZFLtQy0gfDQnSMfyM0Uy8heQrsNt/V+1BC0NfYOj652+VDJOataH/PnzfemQExSpI
+    VTCYAlIfI6e2umEi4jiXsA0lS4aoBeOFj86kAa1cuz+UtblyMfUlY6A7oeiA
+X-ME-Proxy: <xmx:VS0qa13rRmgfkK4f0z_DZE1bYkLGrjOwTcH6GHKGF5ClfJEVHjjdGQ>
+    <xmx:VS0qawxIFN2qj1ibDHJzYNVXuhihBXTHmOqY9OIss26LbTCv1CmkSA>
+    <xmx:VS0qa2LdW5CjEXKZLXFXPoULbeVQj-2fKjIOeGisYjQaKOGVD7kUPg>
+    <xmx:VS0qa2-LGx2cJ1-Kc__oi20QsOi-9ElQ-_aq1jF3nGoBVf5Y72v8Aw>
+    <xmx:Vi0qa4aoIn0rIAXdy5BvBrBTYRc5Abbduawh8fPhHM_Md_ksjMztDV2m>
+Feedback-ID: ieb4144f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 02:57:09 -0500 (EST)
+From: John Ericson <mail@JohnEricson.me>
+Subject: [PATCH RFC 0/4] Null mount namespaces
+Date: Tue, 22 Dec 2026 02:56:48 -0500
+Message-Id: <20261222-null-mount-namespace-v1-0-72d42cfeb1f9@Obsidian.Systems>
 X-Mailing-List: autofs@vger.kernel.org
 List-Id: <autofs.vger.kernel.org>
 List-Post: <mailto:autofs@vger.kernel.org>
@@ -99,125 +119,167 @@ List-Unsubscribe: <mailto:autofs+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:autofs+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?67CV7KCV7Zi4KEplb25nLUhvIFBBUksp?= <nemonein@gmail.com>
-Date: Fri, 11 Dec 2026 20:49:33 +0900
-X-Gm-Features: Aa3M54o12Cc8-BSc2QqvjXHXrpRv6m2LprsKmq2Ebxa7urvgVn0MSjCw-uixkEk
-Message-ID: <CAOeQPBHcD5USwg1vOHx4j_XoqeWuCLdt_Rgb07ugAK2LRu+rDQ@mail.gmail.com>
-Subject: autofs 5.2.0/5.2.1: NFS mount request blocks for minutes when the
- server is unreachable (5.1.9 fails fast)
-To: autofs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKziGCvgg/wKh6SdKsr7bZkm
+ 1Io/btRjzMws4FxEjZoqg0SL2IyagF3qCC+vD4ZpS0MVNPJERFq7nscxqwzqh/YJh8Z247CmVw
+ 4esdQ0ilxJ+tve4fb9QKPv7Qc3hzn7xD2/QNhVoLxfQAAAA==
+X-Change-ID: 20261222-null-mount-namespace-df2b921b4a1e
+To: Ian Kent <raven@themaw.net>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+ Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
+ =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Paul Moore <paul@paul-moore.com>, 
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, 
+ Alexander Aring <alex.aring@gmail.com>
+Cc: autofs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Andy Lutomirski <luto@kernel.org>, Jann Horn <jannh@google.com>, 
+ "H. Peter Anvin" <hpa@zytor.com>, 
+ David Laight <david.laight.linux@gmail.com>, Li Chen <me@linux.beauty>, 
+ Farid Zakaria <farid.m.zakaria@gmail.com>, 
+ Sergei Zimmerman <sergei@zimmerman.foo>, Alejandro Colomar <alx@kernel.org>, 
+ linux-api@vger.kernel.org, linux-man@vger.kernel.org, 
+ John Ericson <mail@JohnEricson.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1797926228; l=6464;
+ i=mail@JohnEricson.me; h=from:subject:message-id;
+ bh=4Pitm5tBiP9L/I/p3OxqaM1Hc+txvrImgfQ4T5SaXgs=;
+ b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAghiSsK0HJNL8ArLkD8hZpDncaYj5ig
+ cCfQK5OKb7cUQEAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
+ QKUQnU9FHJseecQuctBGpk8dEWkrXAlN29XMtGMajonJMfRNYu8x26gFJJHqhqQH2imu0inoLyW
+ CWc1b/oYvQQI=
+X-Developer-Key: i=mail@JohnEricson.me; a=openssh;
+ fpr=SHA256:WOrtYhAGdLAWP8AigfIoVlLxWFnjbXf85XbhR8MKtZM
 
-Summary
-=======
-With autofs 5.2.0 (and 5.2.1), accessing an indirect-map entry whose NFS
-server is powered off causes automount to spawn mount.nfs. The kernel NFSv4
-client setup then blocks in rpc_ping for several minutes, and the requesting
-process stays in autofs_wait for that entire time. With 5.1.9 the same access
-fails immediately.
+In [1] I proposed the general idea of "null namespaces", including some
+preliminary code. The feedback was that I should start with one
+namespace at a time. Now I am returning with the first such null
+namespace.
 
-This becomes user-visible because plasmashell's Kicker/Places model opens
-bookmarked paths during session startup (see KDE bug 441077). A Dolphin
-bookmark/place pointing at the autofs path makes the panel freeze until the
-mount attempt times out.
+Also in that thread, I realized that before we should land any null
+mount namespace change, there would need to be some notion of null root
+and current working directories. I initially had something different in
+mind, but where that ended up was failfs [2], which is now landed.
+That's great; it suffices for this task, so now we can get back to null
+mount namespaces themselves.
 
-Environment
-===========
-- Arch Linux, kernel 7.3.8-arch1-1
-- autofs 5.2.0-4 (AUR; includes the 5.2.1 "fix map type check when reading
-  master map" patch) and autofs 5.2.1
-- nfs-utils 3.2.1-1
-- Plasma 6.8.4 (Kicker / KFilePlacesModel)
-- NFS server powered off
+The code changes are pretty simple, and I will also immediately reply (b4
+I guess cannot send them together) with a man page change. The man page
+change might even be best to review first, as it lays out a "spec" for
+the code changes to implement.
 
-Configuration
-=============
-/etc/autofs/auto.master.d/nfs-set.autofs:
-  /nfs/share  /etc/autofs/auto.master.d/auto.nfs-share  --timeout=30 browse
+Usage is like this:
 
-auto.nfs-share:
-  backup  -softerr,softreval,retrans=2,timeo=30  nfs-server:/export/backup
+    prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0); /* if lacking CAP_SYS_CHROOT */
+    setns(FD_NULL_NS, CLONE_NEWNS);
+    /* root and current working directories are now failfs */
+    /* no mount commands work, there is no ambient mount tree */
+    /* any other command authorized with the current mount namespace
+    also fails, because there is none */
 
-Removing "browse" does not change the symptom. The bookmark opens the path
-directly, independently of the ghost directory.
+The original email gives a much fuller description of the null namespace
+idea, but to briefly recap:
 
-Steps to reproduce
-==================
-1. Configure the indirect map above.
-2. Power off the NFS server.
-3. Boot the desktop, or access the path (readdir/open) from any process.
+To me the purpose of a regular, non-null namespace is not just to
+isolate a process, but to convince it that everything is "normal" ---
+this is most clear perhaps with user namespaces where one process gets
+"root". That is a fine feature, but sometimes there is no need to
+virtualize anything for the process, and only increased isolation is
+needed.
 
-Actual behavior
-===============
-- The access blocks in autofs_wait; mount.nfs is in D state.
-- After several minutes the mount attempt times out and the access returns.
-- journalctl -u autofs shows only normal start/stop; no mount error is logged:
+Null namespaces are meant to be for that case. The process is just as
+isolated as being in a namespace --- in some cases more isolated as we
+liberally make operations fail --- but there is no attempt to virtualize
+anything. The process will be quite aware it is in an "abnormal"
+environment where many things do not work.
 
-    Starting Automounts filesystems on demand...
-    Started Automounts filesystems on demand.
-    Stopping Automounts filesystems on demand...
-    autofs.service: Deactivated successfully.
-    Stopped Automounts filesystems on demand.
+It is conceptually a lot closer to FreeBSD's Capsicum "capability mode",
+but instead of being a single toggle, it is implemented on a
+per-namespace-type basis and in a somewhat "deeper" way (we don't really
+need to worry about individual syscalls so much, the namespace
+mechanisms already handle that for us).
 
-- kill -9 mount.nfs releases the waiter immediately.
+Concretely, null mount namespaces can be compared to the recently-added
+CLONE_EMPTY_MNTNS. The initial state is somewhat similar, since
+CLONE_EMPTY_MNTNS starts out with nothing but nullfs. But whereas every
+empty mount namespace is its own separate namespace, and usually
+intended to be initialized into something richer, there are not multiple
+null mount namespaces, and there is nothing to mutate into anything
+else. The only way to mount anything from a null mount namespace is to
+leave and enter some other (non-null) mount namespace.
 
-Expected behavior
-=================
-The mount request should fail promptly when the NFS server is unreachable, as
-5.1.9 does, instead of spawning mount.nfs and blocking for minutes.
+This is a very much reworked version of what I originally linked in [1]
+for null mount namespaces before. The coding was done with an LLM. The
+actual kernel changes are quite small, and so it was easy for me to
+review them though. (The tests however, I have not yet looked at as
+closely. I am happy to review them more, but didn't want to block on
+getting broad feedback on the change itself for that.) All the new tests
+were run booting the kernel with QEMU. The first draft of the man page
+changes was done by the LLM, essentially to document what it thought I
+had done. I then heavily rewrote it, hopefully bringing the man pages
+change back in compliance with that repo's AI policy, and also made sure
+to keep the implementation and man page in sync.
 
-Evidence
-========
-$ ps -eo pid,ppid,stat,wchan:32,comm | grep -E 'automount|mount.nfs|plasmashell'
-  automount    Ssl
-  plasmashell  Dsl  autofs_wait
-  mount.nfs    D
+----
 
-mount.nfs kernel stack:
-  rpc_wait_bit_killable
-  __rpc_execute
-  rpc_execute
-  rpc_run_task
-  rpc_call_null_helper
-  rpc_ping
-  rpc_create_xprt
-  rpc_create
-  nfs_create_rpc_client
-  nfs4_alloc_client
-  nfs_get_client
-  nfs4_set_client
-  nfs4_init_server
-  nfs4_create_server
-  nfs4_try_get_tree
-  vfs_get_tree
-  fc_mount
-  path_mount
-  __x64_sys_mount
+A small note for context. I had mentioned in the original thread that I
+want this change for a new process spawning interface. It is far from
+ready to submit, but I have a draft of that in [3], and garbled LLM
+notes in [4] linking to a branch of Nix where process spawning is done
+using the new API. (I am a Nix developer. Our process spawning code is
+quite complex, so it is a good test case for the flexibility of such a
+feature.)
 
-plasmashell while blocked:
-  wchan = autofs_wait
-  (after the mount times out it returns to the normal ppoll event loop)
+None of that needs to be read by anyone or discussed in this thread (if
+and when I get those commits into a more polished shape, I will submit
+patch series for them), but I am referencing it here anyways just in
+case anyone is curious and wants a sneak peek.
 
-KDE context
-===========
-KDE bug 441077 ("Plasmashell panels may freeze, usually with automounted
-NFS/SMB mounts") shows plasmashell's Kicker creating FilteredPlacesModel ->
-KFilePlacesModel, whose constructor calls KCoreDirLister::openUrl for each
-place. A Dolphin bookmark/place pointing at the autofs path is therefore
-opened during session startup. With 5.1.9 the open fails fast; with 5.2.x it
-blocks for minutes.
+[1]: https://lore.kernel.org/all/a49ce818-f38d-41b0-bbf7-80b8aad998b1@app.fastmail.com/
+[2]: Documentation/filesystems/failfs.rst
+[3]: https://github.com/Ericson2314/linux/commits/spawn-exec-split
+[4]: https://github.com/Ericson2314/linux/blob/meta/PLAN.md
 
-Workarounds
-===========
-- kill -9 mount.nfs releases the blocked request.
-- mount_wait = 10 in /etc/autofs/autofs.conf caps the wait, although it also
-  skips the userspace probe for single-host maps.
-- Downgrade to 5.1.9.
-- Remove the bookmark/place pointing at the autofs path.
+Signed-off-by: John Ericson <mail@JohnEricson.me>
+---
+John Ericson (4):
+      fs/namespace: tolerate tasks with a NULL mount namespace
+      lsm,landlock: add a hook for leaving a namespace without joining another
+      nsproxy: let setns() enter the null mount namespace
+      selftests: add null mount namespace tests
 
-Questions
-=========
-- Which 5.2.0 change affects this path? Should prune_host_list() reject the
-  host before spawn_mount() when the server is unreachable?
-- Is there a recommended option to make the failure fast (vers=3, retry=0,
-  or a specific mount_wait value) without disabling the probe?
+ Documentation/admin-guide/LSM/landlock.rst         |   3 +-
+ Documentation/filesystems/failfs.rst               |  28 +-
+ Documentation/userspace-api/landlock.rst           |   3 +-
+ fs/autofs/dev-ioctl.c                              |   8 +
+ fs/fsopen.c                                        |  14 +
+ fs/namei.c                                         |   7 +
+ fs/namespace.c                                     | 117 +++-
+ fs/pidfs.c                                         |   3 +
+ include/linux/lsm_hook_defs.h                      |   1 +
+ include/linux/mnt_namespace.h                      |   2 +
+ include/linux/security.h                           |   7 +
+ include/uapi/linux/fcntl.h                         |   1 +
+ kernel/nsproxy.c                                   |  51 +-
+ security/landlock/ns.c                             |  34 +-
+ security/security.c                                |  16 +
+ tools/testing/selftests/Makefile                   |   1 +
+ .../selftests/filesystems/null_mntns/.gitignore    |   2 +
+ .../selftests/filesystems/null_mntns/Makefile      |   5 +
+ .../filesystems/null_mntns/null_mntns_test.c       | 719 +++++++++++++++++++++
+ tools/testing/selftests/landlock/ns_test.c         |  73 +++
+ 20 files changed, 1075 insertions(+), 20 deletions(-)
+---
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+change-id: 20261222-null-mount-namespace-df2b921b4a1e
+
+Best regards,
+--  
+John Ericson <John.Ericson@Obsidian.Systems>
+
